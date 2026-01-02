@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Adding Lights and Shadows in A-Frame</title>
+</head>
+
+<body>
+    <a-scene>
+        <a-assets>
+            <img id="floor" src="assets/floor-1024.jpg">
+			<!-- https://sketchfab.com/models/e512a5adb1904a71a1bd53c4a21b48d4 -->
+            <a-asset-item id="tl" src="assets/traffic-light/traffic-light.gltf"></a-asset-item>
+			<!-- https://sketchfab.com/models/fdc8b5ba548243448f9b918ea7892786 -->
+            <a-asset-item id="ssl" src="assets/suburban-street-lamp/suburban-street-lamp.gltf"></a-asset-item>
+            <!-- To troubleshoot issues related to renaming 3D objects check Lecture 14 -->
+        </a-assets>
+
+        <a-entity light="type: ambient; intensity: 0.15; color: #F5F5F5">
+        </a-entity>
+
+        <!-- Custom Light | Directional -->
+        <a-entity light="type: directional; intensity: 0.3; color: #E3F2FD" position="-0.5 1.5 1">
+        </a-entity>
+
+        <!-- Sky -->
+        <a-sky color="#212121"></a-sky>
+
+        <!-- Ground -->
+        <a-plane src="#floor" rotation="-90 0 0" scale="5 5 1" repeat="2 2">
+        </a-plane>
+
+        <!-- Camera -->
+        <a-entity position="0 0 3">
+            <a-camera></a-camera>
+        </a-entity>
+
+        <!-- Your 3D Model 01 | Traffic Light -->
+        <a-entity gltf-model="#tl" position="-1 0.1 0" scale="0.7 0.7 0.7">
+        </a-entity>
+
+        <!-- Your 3D Model 02 | Suburban Street Lamp -->
+        <a-entity gltf-model="#ssl" position="2 1.2 0" rotation="0 180 0">
+        </a-entity>
+
+        <!--Red light (Traffic Light) -->
+        <a-entity
+    id="Red-Light"
+    position="-0.642 1.710 0.144"
+    light="type: point; color: #FF1744; intensity: 5; distance: 0.25; decay: 1.5">
+</a-entity>
+
+<!-- Yellow Light (Traffic Light) -->
+<a-entity 
+    id="Yellow-Light"
+    position="-0.642 1.510 0.144"
+    light="type: point; color: #FFC400; intensity: 3; distance: 0.2; decay: 1.5">
+</a-entity>
+
+<!-- Light Bulb (Street Lamp) -->
+<a-entity 
+    id="Light-Bulb"
+    position="0.963 2.00326 0.002"
+    light="type: point; color: #FFF9C4; intensity: 6; distance: 3; decay: 1.8">
+</a-entity>
+
+<!-- Light Cone (Street Lamp Spotlight) -->
+<a-entity 
+    id="Light-Cone"
+    position="0.97107 1.55284 0.0224"
+    rotation="-90 0 0"
+    light="type: spot; color: #FFF59D; intensity: 3; angle: 50; penumbra: 0.4; decay: 1.8">
+</a-entity>
+
+<!-- Additional Fill Light -->
+<a-entity 
+    id="Fill-Light"
+    position="0 1.5 -2"
+    light="type: point; color: #B3E5FC; intensity: 2; distance: 5; decay: 2">
+</a-entity>
+
+
+
+    </a-scene>
+</body>
+</html>
+

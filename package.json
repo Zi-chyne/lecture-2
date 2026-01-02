@@ -1,0 +1,20 @@
+{
+  "name": "a-frame-lecture-2",
+  "version": "1.0.0",
+  "description": "A-Frame VR Lecture 2 Examples",
+  "scripts": {
+    "dev": "echo 'Use Vercel CLI: vercel dev'",
+    "build": "echo 'Static site - no build needed'"
+  },
+  "keywords": [
+    "aframe",
+    "vr",
+    "webvr",
+    "3d"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
+
+

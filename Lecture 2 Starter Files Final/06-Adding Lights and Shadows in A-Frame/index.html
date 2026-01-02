@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.4.2/aframe.min.js"></script>
+    <title>Adding Lights and Shadows in A-Frame</title>
+</head>
+
+<body>
+    <a-scene shadow="type: pcfsoft">
+        
+        <!-- Asset Management System -->
+        <a-assets>
+            <img id="floor" src="assets/floor-1024.jpg">
+            <img id="firefox" src="assets/firefox-quantum-1024.png">
+            <a-asset-item id="room" src="assets/room.gltf"></a-asset-item>
+        </a-assets>
+
+        <!-- Sky -->
+        <a-sky color="#2C3E50"></a-sky>
+
+        <!-- Ground -->
+        <a-plane src="#floor"
+                 rotation="-90 0 0"
+                 scale="10000 10000 1"
+                 repeat="1000 1000"
+                 shadow="receive: true">
+        </a-plane>
+
+        <!-- Camera -->
+        <a-entity position="0 0 5">
+            <a-camera></a-camera>
+        </a-entity>
+
+        <!-- Blue Room -->
+        <a-entity gltf-model="#room" shadow="cast: true; receive: true"></a-entity>
+
+        <!-- Firefox Quantum Logo -->
+        <a-image src="#firefox" scale="2 2 1" position="-2 3 -2.49"></a-image>
+
+        <!-- Light Grey Panel -->
+        <a-box color="#E0E0E0" scale="5 0.1 1" position="0 4 0"></a-box>
+
+        <!-- Cyan Box -->
+        <a-box color="#00BCD4"
+               scale="0.5 0.5 0.5"
+               position="-1.5 1 0"
+               shadow="cast: true">
+            <a-animation attribute="rotation"
+                         to="0 360 0"
+                         repeat="indefinite"
+                         dur="4000"
+                         easing="linear">
+            </a-animation>
+        </a-box>
+
+        <!-- Purple Box -->
+        <a-box id="purple-box"
+               color="#9C27B0"
+               scale="0.5 0.5 0.5"
+               position="1.5 1 0"
+               shadow="cast: true">
+            <a-animation attribute="rotation"
+                         to="0 360 0"
+                         repeat="indefinite"
+                         dur="4000"
+                         easing="linear">
+            </a-animation>
+        </a-box>
+
+        <!-- Green Box -->
+        <a-box color="#4CAF50"
+               scale="0.4 0.4 0.4"
+               position="0 1.5 0"
+               shadow="cast: true">
+        </a-box>
+
+
+        <!-- 🌟 LIGHTS BELOW THIS LINE -->
+
+        <!-- Ambient Light -->
+        <a-entity light="type: ambient; intensity: 0.15; color: #E0E0E0"></a-entity>
+
+        <!-- Point Light (warm white with pulsing effect) -->
+        <a-entity
+            light="type: point; intensity: 1.0; distance: 12; color: #FFF8DC; castShadow: true"
+            position="0 2.5 1.5"
+            animation="property: light.intensity;
+                       from: 1.0;
+                       to: 0.3;
+                       loop: true;
+                       dir: alternate;
+                       dur: 3000;
+                       easing: easeInOutSine">
+        </a-entity>
+
+        <!-- Spot Light pointing to the purple box -->
+        <a-entity
+            light="type: spot; target: #purple-box; color: #FF6F00; angle: 25; penumbra: 0.2; castShadow: true"
+            position="0 4 1">
+        </a-entity>
+
+        <!-- Additional Directional Light -->
+        <a-entity
+            light="type: directional; intensity: 0.4; color: #B0BEC5; castShadow: true"
+            position="2 3 2">
+        </a-entity>
+
+        <!-- 🌟 LIGHTS END HERE -->
+
+    </a-scene>
+</body>
+</html>
+

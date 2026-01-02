@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A-Frame VR Lecture 2 - Navigation</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2.5em;
+        }
+        .subtitle {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+        .lecture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .lecture-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 12px;
+            padding: 25px;
+            color: white;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: block;
+        }
+        .lecture-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .lecture-number {
+            font-size: 0.9em;
+            opacity: 0.9;
+            margin-bottom: 8px;
+        }
+        .lecture-title {
+            font-size: 1.2em;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #999;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎮 A-Frame VR Lecture 2</h1>
+        <p class="subtitle">Interactive VR Experiences - Select a lecture to explore</p>
+        
+        <div class="lecture-grid">
+            <a href="Lecture 2 Starter Files Final/01-Creating a Custom Ground in A-Frame/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 01</div>
+                <div class="lecture-title">Creating a Custom Ground in A-Frame</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/02-Customizing the Sky and Virtual Environment in A-Frame/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 02</div>
+                <div class="lecture-title">Customizing the Sky and Virtual Environment</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/03-Customizing the Camera in A-Frame/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 03</div>
+                <div class="lecture-title">Customizing the Camera in A-Frame</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/04-Loading and Displaying 3D Models in A-Frame/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 04</div>
+                <div class="lecture-title">Loading and Displaying 3D Models</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/05-Animating 3D Objects in A-Frame VR/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 05</div>
+                <div class="lecture-title">Animating 3D Objects in A-Frame VR</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/06-Adding Lights and Shadows in A-Frame/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 06</div>
+                <div class="lecture-title">Adding Lights and Shadows in A-Frame</div>
+            </a>
+            
+            <a href="Lecture 2 Starter Files Final/07-Precision Lighting Using the A-Frame Inspector/index.html" class="lecture-card">
+                <div class="lecture-number">Lecture 07</div>
+                <div class="lecture-title">Precision Lighting Using the A-Frame Inspector</div>
+            </a>
+        </div>
+        
+        <div class="footer">
+            <p>Powered by A-Frame & Vercel</p>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
